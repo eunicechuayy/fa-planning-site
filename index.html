@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ================================================================
+     EDIT ME FIRST
+     1. Firm name and form endpoint: the two constants just below.
+     2. Colours: the ":root" block at the start of <style>.
+     3. Find and replace "[Your Firm Name]" in the whole file, so the
+        page title and link previews (which ignore JavaScript) match.
+     4. Search for "REPLACE" to find testimonials, contact details,
+        trust figures, social links and legal links.
+     ================================================================ -->
+<script>
+  const BUSINESS_NAME = "[Your Firm Name]";
+
+  // Where enquiries are sent. Create a free form at https://formspree.io
+  // and paste its URL here. While this still says YOUR_FORM_ID the form
+  // runs in DEMO MODE and nothing is sent.
+  const FORM_ACTION = "https://formspree.io/f/YOUR_FORM_ID";
+</script>
+
+<!-- SEO. REPLACE the example.com addresses with your own domain. -->
+<title>[Your Firm Name] | Financial Planning for Professionals and Families</title>
+<meta name="description" content="Personalised financial planning for working professionals and families: retirement, investments, insurance and wealth protection. Book a free consultation.">
+<link rel="canonical" href="https://www.example.com/">
+<meta name="theme-color" content="#0B2545">
+
+<!-- Open Graph (how the page looks when shared) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="[Your Firm Name] | Plan today. Prosper tomorrow.">
+<meta property="og:description" content="Personalised financial planning for professionals and families. Book a free consultation.">
+<meta property="og:url" content="https://www.example.com/">
+<meta property="og:image" content="https://www.example.com/og-image.jpg"><!-- REPLACE: 1200x630 image -->
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Favicon placeholder. REPLACE with your own icon file if you have one. -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B2545'/%3E%3Cpath d='M7 22l6-7 4 4 8-10' fill='none' stroke='%2313A579' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+  /* ---------- Brand colours and fonts (edit here) ---------- */
+  :root {
+    --navy: #0B2545;
+    --emerald: #13A579;
+    --emerald-dark: #0B7254;   /* emerald text on light backgrounds (passes AA) */
+    --emerald-light: #5FD6AE;  /* emerald text on navy */
+    --bg: #F8F7F3;
+    --surface: #FFFFFF;
+    --text: #24344D;
+    --muted: #55637A;
+    --border: #7C879B;         /* form field outlines */
+    --line: #E4E1D8;           /* decorative dividers */
+    --error: #B3261E;
+    --font-head: "Playfair Display", Georgia, serif;
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --header-h: 4.25rem;
+    --radius: 14px;
+    --shadow: 0 10px 30px rgba(11, 37, 69, .08);
+  }
+
+  /* ---------- Base (mobile first) ---------- */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-padding-top: var(--header-h); -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.65 var(--font-body); }
+  h1, h2, h3 { font-family: var(--font-head); color: var(--navy); line-height: 1.2; margin: 0 0 .75rem; }
+  h1 { font-size: clamp(2.25rem, 7vw, 3.75rem); }
+  h2 { font-size: clamp(1.75rem, 4.5vw, 2.5rem); }
+  h3 { font-size: 1.15rem; }
+  p { margin: 0 0 1rem; }
+  a { color: var(--emerald-dark); }
+  img, svg { max-width: 100%; }
+  [hidden] { display: none !important; }
+  .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+  .section { padding: 4rem 0; }
+  .section-head { text-align: center; max-width: 40rem; margin: 0 auto 2.5rem; }
+  .eyebrow { color: var(--emerald-dark); font-weight: 600; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; margin-bottom: .5rem; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* Visible focus states */
+  :focus-visible { outline: 3px solid var(--emerald-dark); outline-offset: 3px; }
+  .on-dark :focus-visible { outline-color: var(--emerald-light); }
+
+  .skip-link { position: absolute; left: 1rem; top: -5rem; z-index: 100; background: var(--surface); color: var(--navy); padding: .75rem 1rem; border-radius: 8px; }
+  .skip-link:focus { top: 1rem; }
+
+  /* ---------- Buttons ---------- */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3rem; padding: .75rem 1.5rem; border: 2px solid transparent; border-radius: 999px; font: 600 1rem/1.2 var(--font-body); text-align: center; text-decoration: none; cursor: pointer; }
+  .btn-primary { background: var(--emerald); color: var(--navy); }
+  .btn-primary:hover { background: var(--emerald-light); }
+  .btn-secondary { border-color: rgba(255, 255, 255, .6); color: #fff; }
+  .btn-secondary:hover { background: #fff; color: var(--navy); }
+  .btn:disabled { opacity: .7; cursor: not-allowed; }
+
+  /* ---------- Header ---------- */
+  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(248, 247, 243, .96); border-bottom: 1px solid var(--line); }
+  .header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; min-height: var(--header-h); gap: .5rem; }
+  .logo { display: inline-flex; align-items: center; gap: .6rem; font: 700 1.1rem var(--font-head); color: var(--navy); text-decoration: none; }
+  .logo svg { width: 2rem; height: 2rem; flex: none; }
+  .nav-toggle { display: none; background: none; border: 0; padding: .6rem; color: var(--navy); cursor: pointer; }
+  .nav { width: 100%; }
+  .nav ul { list-style: none; margin: 0; padding: 0 0 .75rem; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+  .nav a { display: inline-block; padding: .5rem 0; color: var(--navy); font-weight: 500; text-decoration: none; }
+  .nav a:hover { color: var(--emerald-dark); }
+  .nav a.btn { padding: .5rem 1.25rem; min-height: 2.5rem; color: var(--navy); }
+  /* Collapsible menu only when JavaScript is running */
+  .js .nav-toggle { display: inline-flex; }
+  .js .nav { display: none; }
+  .js .nav.is-open { display: block; }
+  .js .nav ul { flex-direction: column; }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; overflow: hidden; background: linear-gradient(140deg, var(--navy) 0%, #0E3257 60%, #0F4A55 100%); color: #E6ECF5; }
+  .hero-shapes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  /* Optional photo (see the commented <img> in the HTML) */
+  .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .2; }
+  .hero-content { position: relative; padding-top: 4rem; padding-bottom: 3.5rem; }
+  .hero h1 { color: #fff; max-width: 18ch; }
+  .hero .eyebrow { color: var(--emerald-light); }
+  .hero-lead { font-size: 1.15rem; max-width: 36rem; }
+  .hero-actions { display: flex; flex-direction: column; gap: .75rem; margin: 2rem 0 2.5rem; }
+  .trust { list-style: none; margin: 0; padding: 1.5rem 0 0; border-top: 1px solid rgba(255, 255, 255, .2); display: grid; gap: 1rem; }
+  .trust li { display: flex; align-items: center; gap: .65rem; font-weight: 500; }
+  .trust svg { width: 1.5rem; height: 1.5rem; flex: none; color: var(--emerald-light); }
+
+  /* ---------- How we help ---------- */
+  .help { background: var(--surface); border-bottom: 1px solid var(--line); padding: 3rem 0; }
+  .help-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
+  .help-grid li { border-top: 3px solid var(--emerald); padding-top: 1rem; }
+  .help-grid p { color: var(--muted); margin: 0; font-size: .95rem; }
+
+  /* ---------- Testimonials: swipe on mobile, grid on desktop ---------- */
+  .cards { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: .25rem .25rem 1.25rem; }
+  .card { flex: 0 0 85%; scroll-snap-align: center; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.75rem; margin: 0; }
+  .tag { align-self: flex-start; background: #FFF1C9; color: #6B4700; font-size: .75rem; font-weight: 600; padding: .15rem .6rem; border-radius: 6px; margin-bottom: 1rem; }
+  .stars { display: flex; gap: .15rem; color: #C98A00; margin-bottom: 1rem; }
+  .stars svg { width: 1.2rem; height: 1.2rem; }
+  .card blockquote { margin: 0 0 1.5rem; flex: 1; }
+  .client { display: flex; align-items: center; gap: .85rem; }
+  .avatar { width: 3rem; height: 3rem; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: #fff; font-weight: 600; }
+  .client strong { display: block; color: var(--navy); }
+  .client span.role { color: var(--muted); font-size: .9rem; }
+  .swipe-hint { text-align: center; color: var(--muted); font-size: .875rem; margin: 0; }
+
+  /* ---------- Enquiry form ---------- */
+  .enquiry { background: #EDF3F0; }
+  .form-card { max-width: 46rem; margin: 0 auto; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.5rem; }
+  .form-grid { display: grid; gap: 1.1rem; }
+  .field label { display: block; font-weight: 600; color: var(--navy); margin-bottom: .35rem; }
+  .field .optional { font-weight: 400; color: var(--muted); }
+  .field input:not([type="checkbox"]), .field select, .field textarea { width: 100%; min-height: 3rem; padding: .7rem .85rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font: 400 1rem var(--font-body); }
+  .field textarea { min-height: 8rem; resize: vertical; }
+  .field [aria-invalid="true"] { border-color: var(--error) !important; box-shadow: 0 0 0 1px var(--error); }
+  .error { color: var(--error); font-size: .875rem; font-weight: 500; margin: .3rem 0 0; }
+  .error:empty { display: none; }
+  .consent { display: flex; gap: .75rem; align-items: flex-start; }
+  .consent input { width: 1.35rem; height: 1.35rem; flex: none; margin-top: .15rem; accent-color: var(--emerald-dark); }
+  .consent label { font-weight: 400; color: var(--text); margin: 0; }
+  .honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .form-grid .btn { width: 100%; }
+  .spinner { width: 1.1rem; height: 1.1rem; border: 2px solid rgba(11, 37, 69, .3); border-top-color: var(--navy); border-radius: 50%; animation: spin .7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .form-alert { border: 1px solid var(--error); background: #FDF0EF; color: var(--error); border-radius: 10px; padding: .85rem 1rem; margin: 0; }
+  .success { text-align: center; padding: 2rem 0; }
+  .success svg { width: 3.5rem; height: 3.5rem; color: var(--emerald-dark); }
+
+  /* ---------- Footer ---------- */
+  .site-footer { background: var(--navy); color: #C9D3E3; padding: 3.5rem 0 2rem; font-size: .95rem; }
+  .site-footer h2 { color: #fff; font-size: 1.15rem; }
+  .site-footer a { color: #fff; }
+  .site-footer a:hover { color: var(--emerald-light); }
+  .site-footer .logo { color: #fff; margin-bottom: 1rem; }
+  .footer-grid { display: grid; gap: 2rem; }
+  .site-footer ul { list-style: none; margin: 0; padding: 0; }
+  .site-footer li { margin-bottom: .5rem; }
+  address { font-style: normal; }
+  .socials { display: flex; gap: .75rem; margin-top: 1rem; }
+  .socials a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid rgba(255, 255, 255, .35); border-radius: 50%; }
+  .socials svg { width: 1.2rem; height: 1.2rem; }
+  .disclaimer { border-top: 1px solid rgba(255, 255, 255, .18); margin-top: 2.5rem; padding-top: 1.5rem; font-size: .875rem; }
+  .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; font-size: .875rem; }
+  .legal p { margin: 0; }
+  .legal a { margin-right: 1.25rem; }
+
+  /* ---------- Larger screens ---------- */
+  @media (min-width: 600px) {
+    .hero-actions { flex-direction: row; flex-wrap: wrap; }
+    .trust { grid-template-columns: repeat(3, 1fr); }
+    .help-grid { grid-template-columns: repeat(2, 1fr); }
+    .form-card { padding: 2.5rem; }
+    .form-grid { grid-template-columns: 1fr 1fr; }
+    .form-grid .full { grid-column: 1 / -1; }
+  }
+  @media (min-width: 860px) {
+    .section { padding: 6rem 0; }
+    .js .nav-toggle { display: none; }
+    .nav, .js .nav { display: block; width: auto; }
+    .nav ul, .js .nav ul { flex-direction: row; align-items: center; gap: 2rem; padding: 0; }
+    .hero-content { padding-top: 6.5rem; padding-bottom: 5rem; }
+    .help-grid { grid-template-columns: repeat(4, 1fr); }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; overflow: visible; }
+    .swipe-hint { display: none; }
+    .footer-grid { grid-template-columns: 2fr 1fr 1.5fr; }
+  }
+
+  /* ---------- Motion (only for people who have not asked to reduce it) ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+    .btn, .socials a { transition: background-color .2s, color .2s, transform .2s, box-shadow .2s; }
+    .btn:not(:disabled):hover, .socials a:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, .18); }
+    .reveal-ready { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal-ready.is-visible { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .spinner { animation: none; }
+  }
+</style>
+</head>
+
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- Demo notice. REPLACE: delete this once all content is real and the form sends. -->
+<p style="margin:0;padding:.6rem 16px;background:#FFF1C9;color:#6B4700;font-size:.875rem;font-weight:600;text-align:center">Demo website. The firm, figures, testimonials and contact details are placeholders. Please don't enter real personal details.</p>
+
+<!-- ================= NAVIGATION ================= -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#home">
+      <!-- Logo placeholder. REPLACE with your logo. -->
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0B2545"/><path d="M7 22l6-7 4 4 8-10" fill="none" stroke="#13A579" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span data-firm>[Your Firm Name]</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="primary-nav" aria-label="Main">
+      <ul>
+        <li><a href="#how-we-help">How we help</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a class="btn btn-primary" href="#enquiry">Book a consultation</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= 1. HERO ================= -->
+  <section class="hero on-dark" id="home" aria-labelledby="hero-title">
+    <!-- Optional photo. REPLACE the src and remove the comment marks.
+    <img class="hero-photo" src="hero.jpg" alt="A family reviewing their plans together at home" width="1600" height="900" loading="lazy">
+    -->
+    <svg class="hero-shapes" viewBox="0 0 800 600" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <circle cx="700" cy="90" r="180" fill="#13A579" opacity=".14"/>
+      <circle cx="760" cy="470" r="240" fill="none" stroke="#13A579" stroke-width="1.5" opacity=".35"/>
+      <circle cx="760" cy="470" r="170" fill="none" stroke="#fff" stroke-width="1" opacity=".12"/>
+      <path d="M380 560 C 500 520, 560 420, 640 400 S 740 300, 820 230" fill="none" stroke="#13A579" stroke-width="3" opacity=".4"/>
+    </svg>
+    <div class="container hero-content">
+      <p class="eyebrow">Plan today. Prosper tomorrow.</p>
+      <h1 id="hero-title">Take control of your financial future.</h1>
+      <p class="hero-lead">Personalised financial planning that fits your life, so you and your family can move forward with clarity and confidence.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#enquiry">Book a Free Consultation</a>
+        <a class="btn btn-secondary" href="#how-we-help">How We Help</a>
+      </div>
+      <!-- REPLACE: only publish figures and claims you can back up. -->
+      <ul class="trust" aria-label="Why clients choose us">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 5a3.5 3.5 0 010 6.5M18 14.5c2.1.8 3.5 2.800 3.5 5.5"/></svg>500+ families helped</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-2.5 5 2.5-1.5-8"/></svg>15 years' experience</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.800-1.2-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Independent advice</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- "How We Help" strip (target of the second hero button) -->
+  <section class="help" id="how-we-help" aria-labelledby="help-title">
+    <div class="container reveal">
+      <h2 id="help-title" class="sr-only">How we help</h2>
+      <ul class="help-grid">
+        <li><h3>Retirement planning</h3><p>Know how much you need, and the steps to get there.</p></li>
+        <li><h3>Investments</h3><p>Put your money to work in a way that suits your goals and comfort with risk.</p></li>
+        <li><h3>Insurance</h3><p>Check that you have the cover you need, without paying for what you don't.</p></li>
+        <li><h3>Wealth protection</h3><p>Look after what you've built and the people who depend on you.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= 2. TESTIMONIALS ================= -->
+  <section class="section" id="testimonials" aria-labelledby="testimonials-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Client stories</p>
+        <h2 id="testimonials-title">What our clients say</h2>
+      </div>
+
+      <!-- REPLACE: use only real quotes, with the client's permission.
+           Remove each "Placeholder" tag when you do. -->
+      <div class="cards reveal" role="region" aria-label="Client testimonials" tabindex="0">
+        <figure class="card">
+          <span class="tag">Placeholder testimonial</span>
+          <div class="stars" role="img" aria-label="Rated 5 out of 5 stars"></div>
+          <blockquote><p>"For the first time we have a clear plan for retirement. Everything was explained in plain language, and we never felt rushed."</p></blockquote>
+          <figcaption class="client">
+            <span class="avatar" aria-hidden="true">AT</span>
+            <span><strong>Client Name A</strong><span class="role">Engineer, Your City</span></span>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <span class="tag">Placeholder testimonial</span>
+          <div class="stars" role="img" aria-label="Rated 5 out of 5 stars"></div>
+          <blockquote><p>"With two young children, we weren't sure where to start. Now our insurance and education savings are sorted and we can relax."</p></blockquote>
+          <figcaption class="client">
+            <span class="avatar" aria-hidden="true">BL</span>
+            <span><strong>Client Name B</strong><span class="role">Teacher and parent, Your City</span></span>
+          </figcaption>
+        </figure>
+        <figure class="card">
+          <span class="tag">Placeholder testimonial</span>
+          <div class="stars" role="img" aria-label="Rated 5 out of 5 stars"></div>
+          <blockquote><p>"Patient, honest and organised. I finally understand where my money is going and why each part of the plan is there."</p></blockquote>
+          <figcaption class="client">
+            <span class="avatar" aria-hidden="true">CR</span>
+            <span><strong>Client Name C</strong><span class="role">Business owner, Your City</span></span>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="swipe-hint">Swipe to read more</p>
+    </div>
+  </section>
+
+  <!-- ================= 3. ENQUIRY FORM ================= -->
+  <section class="section enquiry" id="enquiry" aria-labelledby="enquiry-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Get started</p>
+        <h2 id="enquiry-title">Book your free consultation</h2>
+        <p>Tell us a little about what you'd like to achieve and we'll be in touch to arrange a time.</p>
+      </div>
+
+      <div class="form-card reveal">
+        <noscript><p class="form-alert">This form needs JavaScript. Please call or email us using the details below.</p></noscript>
+
+        <!-- The endpoint is set by FORM_ACTION at the top of this file. -->
+        <form id="enquiry-form" method="post" novalidate>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="name">Full name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+              <p class="error" id="name-error"></p>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+              <p class="error" id="email-error"></p>
+            </div>
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="phone-error">
+              <p class="error" id="phone-error"></p>
+            </div>
+            <div class="field">
+              <label for="goal">Main goal</label>
+              <select id="goal" name="goal" required aria-describedby="goal-error">
+                <option value="">Please choose</option>
+                <option>Retirement planning</option>
+                <option>Investment</option>
+                <option>Insurance</option>
+                <option>Education funding</option>
+                <option>Wealth protection</option>
+                <option>Other</option>
+              </select>
+              <p class="error" id="goal-error"></p>
+            </div>
+            <div class="field">
+              <label for="contact-time">Preferred contact time</label>
+              <select id="contact-time" name="contact_time" required aria-describedby="contact-time-error">
+                <option value="">Please choose</option>
+                <option>Morning (9am to 12pm)</option>
+                <option>Afternoon (12pm to 5pm)</option>
+                <option>Evening (5pm to 8pm)</option>
+                <option>Any time</option>
+              </select>
+              <p class="error" id="contact-time-error"></p>
+            </div>
+            <div class="field full">
+              <label for="message">Message <span class="optional">(optional)</span></label>
+              <textarea id="message" name="message" maxlength="2000"></textarea>
+            </div>
+            <div class="field full">
+              <div class="consent">
+                <input id="consent" name="consent" type="checkbox" value="yes" required aria-describedby="consent-error">
+                <label for="consent">I agree to be contacted about my enquiry by phone or email.</label>
+              </div>
+              <p class="error" id="consent-error"></p>
+            </div>
+
+            <!-- Honeypot: hidden from people, often filled in by spam bots -->
+            <div class="honeypot" aria-hidden="true">
+              <label for="gotcha">Leave this field empty</label>
+              <input id="gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <p class="form-alert full" id="form-alert" role="alert" hidden></p>
+            <div class="full">
+              <!-- Enabled by JavaScript -->
+              <button class="btn btn-primary" id="submit-btn" type="submit" disabled>
+                <span class="spinner" aria-hidden="true" hidden></span>
+                <span class="btn-label">Book my consultation</span>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div class="success" id="success" role="status" tabindex="-1" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
+          <h3 id="success-title">Thank you. Your enquiry is on its way.</h3>
+          <p id="success-text">We'll be in touch within one working day.</p><!-- REPLACE: your response time -->
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= 4. FOOTER ================= -->
+<footer class="site-footer on-dark">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="#home">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#fff"/><path d="M7 22l6-7 4 4 8-10" fill="none" stroke="#13A579" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-firm>[Your Firm Name]</span>
+        </a>
+        <p>Friendly, straightforward financial planning for working professionals and families.</p>
+        <!-- REPLACE each "#" with your profile address -->
+        <div class="socials">
+          <a href="#" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 110 5 2.500 2.500 0 010-5zM3 9.750h4V21H3zM9.500 9.750h3.800v1.550h.050c.530-.950 1.830-1.900 3.750-1.900 4 0 4.750 2.500 4.750 5.800V21h-4v-5.150c0-1.230-.020-2.800-1.750-2.800s-2.020 1.330-2.020 2.700V21H9.500z"/></svg>
+          </a>
+          <a href="#" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.700l.400-3.100h-3.100V8.9c0-.900.250-1.500 1.550-1.500h1.650V4.600c-.300-.040-1.270-.120-2.400-.120-2.400 0-4 1.450-4 4.100v2.320H7.600V14h2.700v8z"/></svg>
+          </a>
+          <a href="#" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <nav aria-label="Footer">
+        <h2>Quick links</h2>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#how-we-help">How we help</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#enquiry">Book a consultation</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2>Contact us</h2>
+        <!-- REPLACE all contact details -->
+        <address>
+          <p>123 Example Street, #00-00<br>Your City 000000</p>
+          <p>Phone: <a href="tel:+0000000000">+00 0000 0000</a><br>
+             Email: <a href="mailto:hello@example.com">hello@example.com</a></p>
+        </address>
+        <p>Office hours:<br>Monday to Friday, 9am to 6pm</p>
+      </div>
+    </div>
+
+    <p class="disclaimer">This website is for general information only and does not constitute financial advice. Past performance is not indicative of future results. Please speak to a licensed financial adviser before making any decisions.</p>
+
+    <div class="legal">
+      <p>&copy; <span id="year">2026</span> <span data-firm>[Your Firm Name]</span>. All rights reserved.</p>
+      <!-- REPLACE "#" with your legal pages -->
+      <p><a href="#">Privacy Policy</a><a href="#">Terms</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  const $ = (selector) => document.querySelector(selector);
+  document.documentElement.classList.add("js");
+
+  /* ---------- Firm name and year ---------- */
+  document.querySelectorAll("[data-firm]").forEach((el) => { el.textContent = BUSINESS_NAME; });
+  document.title = document.title.replace("[Your Firm Name]", BUSINESS_NAME);
+  $("#year").textContent = new Date().getFullYear();
+
+  /* ---------- Mobile menu ---------- */
+  const toggle = $(".nav-toggle");
+  const nav = $("#primary-nav");
+  function setMenu(open) {
+    nav.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+  toggle.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
+  nav.addEventListener("click", (event) => { if (event.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && nav.classList.contains("is-open")) { setMenu(false); toggle.focus(); }
+  });
+
+  /* ---------- Star ratings ---------- */
+  const star = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.600-.9z"/></svg>';
+  document.querySelectorAll(".stars").forEach((el) => { el.innerHTML = star.repeat(5); });
+
+  /* ---------- Scroll reveal ---------- */
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll(".reveal").forEach((el) => { el.classList.add("reveal-ready"); observer.observe(el); });
+  }
+
+  /* ---------- Enquiry form ---------- */
+  const form = $("#enquiry-form");
+  const button = $("#submit-btn");
+  const alertBox = $("#form-alert");
+  const isDemo = !FORM_ACTION || FORM_ACTION.includes("YOUR_FORM_ID");
+  if (!isDemo) form.action = FORM_ACTION;
+  button.disabled = false;
+
+  // Each rule returns an error message, or "" when the value is fine.
+  const rules = {
+    "name": (f) => f.value.trim().length >= 2 ? "" : "Please tell us your full name.",
+    "email": (f) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.value.trim()) ? "" : "Please enter an email address like name@example.com.",
+    "phone": (f) => {
+      const value = f.value.trim();
+      const digits = value.replace(/\D/g, "").length;
+      return /^\+?[\d\s()-]+$/.test(value) && digits >= 7 && digits <= 15 ? "" : "Please enter a phone number we can reach you on.";
+    },
+    "goal": (f) => f.value ? "" : "Please choose your main goal.",
+    "contact-time": (f) => f.value ? "" : "Please choose when we should contact you.",
+    "consent": (f) => f.checked ? "" : "Please tick this box so we can contact you."
+  };
+
+  function validate(id) {
+    const field = document.getElementById(id);
+    const message = rules[id](field);
+    document.getElementById(id + "-error").textContent = message;
+    field.setAttribute("aria-invalid", message ? "true" : "false");
+    return !message;
+  }
+
+  // Check a field when the visitor leaves it, then live while they fix it.
+  Object.keys(rules).forEach((id) => {
+    const field = document.getElementById(id);
+    field.addEventListener("blur", () => { if (field.value && field.type !== "checkbox") validate(id); });
+    const recheck = () => { if (field.getAttribute("aria-invalid") === "true") validate(id); };
+    field.addEventListener("input", recheck);
+    field.addEventListener("change", recheck);
+  });
+
+  function setLoading(loading) {
+    button.disabled = loading;
+    button.querySelector(".spinner").hidden = !loading;
+    button.querySelector(".btn-label").textContent = loading ? "Sending..." : "Book my consultation";
+    form.setAttribute("aria-busy", String(loading));
+  }
+
+  function showSuccess() {
+    if (isDemo) {
+      $("#success-title").textContent = "Demo mode: nothing was sent.";
+      $("#success-text").textContent = "The form works. To receive enquiries, set FORM_ACTION at the top of this file.";
+    }
+    form.reset();
+    form.hidden = true;
+    const success = $("#success");
+    success.hidden = false;
+    success.focus();
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (button.disabled) return;
+    alertBox.hidden = true;
+
+    const invalid = Object.keys(rules).filter((id) => !validate(id));
+    if (invalid.length) { document.getElementById(invalid[0]).focus(); return; }
+
+    // Honeypot filled in: almost certainly a bot, so quietly drop it.
+    if ($("#gotcha").value) { showSuccess(); return; }
+
+    const data = new FormData(form);
+    setLoading(true);
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    try {
+      if (isDemo) {
+        await new Promise((resolve) => setTimeout(resolve, 900));
+      } else {
+        const response = await fetch(FORM_ACTION, {
+          method: "POST",
+          body: data,
+          headers: { Accept: "application/json" },
+          signal: controller.signal
+        });
+        if (!response.ok) throw new Error("Request failed: " + response.status);
+      }
+      showSuccess();
+    } catch (error) {
+      alertBox.textContent = "Sorry, we couldn't send your enquiry. Your details are still here, so please try again, or call or email us.";
+      alertBox.hidden = false;
+    } finally {
+      clearTimeout(timeout);
+      setLoading(false);
+    }
+  });
+})();
+</script>
+</body>
+</html>
